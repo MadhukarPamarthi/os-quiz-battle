@@ -1,4 +1,4 @@
-# Operating Systems Quiz Battle
+# Operating Systems Quiz Challenge
 
 A single-screen, offline-ready classroom quiz competition web application for **Unit I – Operating Systems**, designed for one host on a laptop connected to a projector or large monitor, with responsive support for phones and tablets.
 
@@ -16,7 +16,7 @@ https://madhukarpamarthi.github.io/os-quiz-battle/
 - **Exact Scoring Rules:**
   - Primary turn: `+50` correct / `-10` wrong
   - Skip / Pass or Time's Up: passes the **same question** to the opposing team with a fresh 45s timer, then moves on to the next alternating team's question
-  - Steal turn: `+100` correct / `-10` wrong (`0` if skipped/timed out)
+  - Steal turn: `+100` correct / `-10` wrong (`0` if skipped or timed out)
   - Duplicate-score and accidental double-click protection
 - **Host Controls & Keyboard Shortcuts:** `A`–`D` or `1`–`4` to answer, `S`/`P` to skip/pass, `Enter`/`N` for next question, optional sound effects toggle, and in-app Reset/Finish confirmation modals.
 - **Final Results Screen:** Winner banner, team breakdown (correct, attempted, steals, passed, unanswered), celebration confetti, and Play Again / Reset button.

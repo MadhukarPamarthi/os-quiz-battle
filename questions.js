@@ -1,5 +1,5 @@
 /* ============================================================
-   OPERATING SYSTEMS QUIZ BATTLE - QUESTION BANK
+   OPERATING SYSTEMS QUIZ CHALLENGE - QUESTION BANK
    UNIT I – Operating Systems
    Exactly 30 unique MCQs (alternating turns):
      - Odd questions  (Q1, Q3, Q5…Q29): Team 1's Primary Turn (15 questions)

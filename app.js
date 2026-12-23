@@ -1,5 +1,5 @@
 /* ============================================================
-   OPERATING SYSTEMS QUIZ BATTLE - APPLICATION LOGIC
+   OPERATING SYSTEMS QUIZ CHALLENGE - APPLICATION LOGIC
    Single-screen, zero-dependency, offline-ready state machine.
    ============================================================ */
 
@@ -646,7 +646,7 @@
         showToast("BOTH TEAMS MISSED IT!", "warning", 1400);
         revealCorrectAnswer({
           selectedWrongIndex: selectedIndex,
-          outcomeTag: `STEAL MISSED — TEAM ${team}`,
+          outcomeTag: `STEAL WRONG — TEAM ${team}`,
           pointsLabel: `${STEAL_WRONG_PTS} PTS`,
           outcomeStyle: "wrong"
         });
