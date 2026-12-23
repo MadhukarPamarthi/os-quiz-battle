@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operating Systems Quiz Battle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient background glow -->
+  <div class="bg-glow bg-glow-blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-purple" aria-hidden="true"></div>
+
+  <!-- Non-blocking floating notification stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Lightweight confetti canvas for final winner celebration -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== SCREEN 1: LANDING DASHBOARD ==================== -->
+  <section id="screen-home" class="screen screen-home active" aria-label="Quiz Dashboard">
+    <div class="home-inner">
+      <div class="home-badge">CLASSROOM COMPETITION &bull; 30 QUESTIONS</div>
+      <h1 class="home-title">OPERATING SYSTEMS<br /><span class="title-accent">QUIZ BATTLE</span></h1>
+      <p class="home-subtitle">UNIT I &ndash; Operating Systems</p>
+
+      <div class="home-score-grid">
+        <div class="home-team-card team1-theme">
+          <div class="home-team-pill">TEAM 1</div>
+          <div class="home-team-score" id="home-t1-score">0</div>
+          <div class="home-team-meta">Primary Set: Questions 1&ndash;15</div>
+        </div>
+
+        <div class="home-vs-badge" aria-hidden="true">VS</div>
+
+        <div class="home-team-card team2-theme">
+          <div class="home-team-pill">TEAM 2</div>
+          <div class="home-team-score" id="home-t2-score">0</div>
+          <div class="home-team-meta">Primary Set: Questions 16&ndash;30</div>
+        </div>
+      </div>
+
+      <div class="home-rules-strip">
+        <div class="rule-chip"><span class="rule-val green">+50</span> Primary Correct</div>
+        <div class="rule-chip"><span class="rule-val red">-25</span> Primary Wrong</div>
+        <div class="rule-chip"><span class="rule-val gold">+100</span> Steal Correct</div>
+        <div class="rule-chip"><span class="rule-val muted">0</span> Steal Wrong</div>
+        <div class="rule-chip"><span class="rule-val cyan">30s</span> Per Turn</div>
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-start-quiz" class="btn btn-primary btn-lg" type="button">
+          <span class="btn-icon">&#9654;</span> START QUIZ
+        </button>
+        <button id="btn-home-reset" class="btn btn-ghost btn-lg" type="button">
+          RESET QUIZ
+        </button>
+      </div>
+
+      <p class="home-hint">
+        Keyboard shortcuts during quiz: <kbd>A</kbd>&ndash;<kbd>D</kbd> Answer &bull;
+        <kbd>S</kbd> Skip / Pass &bull; <kbd>Enter</kbd> Next Question
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: LIVE QUIZ ARENA ==================== -->
+  <section id="screen-quiz" class="screen screen-quiz" aria-label="Live Quiz Screen">
+    <!-- Top persistent scoreboard & status bar -->
+    <header class="quiz-topbar">
+      <!-- Team 1 Score Card -->
+      <div id="hud-team1" class="hud-team team1-theme">
+        <div class="hud-team-header">
+          <span class="hud-team-name">TEAM 1</span>
+          <span id="hud-t1-badge" class="hud-turn-badge">ACTIVE</span>
+        </div>
+        <div class="hud-team-body">
+          <div class="hud-score" id="hud-t1-score">0</div>
+          <div class="hud-stats">
+            <div class="hud-stat">
+              <span class="hud-stat-label">Attempted</span>
+              <span class="hud-stat-value" id="hud-t1-attempted">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">Correct</span>
+              <span class="hud-stat-value" id="hud-t1-correct">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Timer & Round Info -->
+      <div class="hud-center">
+        <div class="hud-round-label" id="hud-round-label">TEAM 1 &bull; Q1 OF 15</div>
+        <div id="timer-widget" class="timer-widget" role="timer" aria-live="off">
+          <svg class="timer-ring" viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="timer-ring-bg" cx="40" cy="40" r="34"></circle>
+            <circle id="timer-ring-progress" class="timer-ring-progress" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <span id="timer-seconds" class="timer-seconds">30</span>
+        </div>
+        <div class="hud-utility-row">
+          <button id="btn-sound-toggle" class="icon-btn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects">
+            &#128266;
+          </button>
+          <button id="btn-quiz-reset" class="mini-btn" type="button">RESET QUIZ</button>
+          <button id="btn-quiz-finish" class="mini-btn mini-btn-danger" type="button">FINISH QUIZ</button>
+        </div>
+      </div>
+
+      <!-- Team 2 Score Card -->
+      <div id="hud-team2" class="hud-team team2-theme">
+        <div class="hud-team-header">
+          <span id="hud-t2-badge" class="hud-turn-badge">WAITING</span>
+          <span class="hud-team-name">TEAM 2</span>
+        </div>
+        <div class="hud-team-body hud-team-body-right">
+          <div class="hud-stats hud-stats-right">
+            <div class="hud-stat">
+              <span class="hud-stat-label">Attempted</span>
+              <span class="hud-stat-value" id="hud-t2-attempted">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">Correct</span>
+              <span class="hud-stat-value" id="hud-t2-correct">0</span>
+            </div>
+          </div>
+          <div class="hud-score" id="hud-t2-score">0</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Thin full-width countdown bar synced with timer -->
+    <div class="timer-bar-track" aria-hidden="true">
+      <div id="timer-bar-fill" class="timer-bar-fill"></div>
+    </div>
+
+    <!-- Main Question Card -->
+    <main class="quiz-main">
+      <article id="question-card" class="question-card">
+        <div class="card-meta-row">
+          <div class="card-meta-left">
+            <span id="question-number-pill" class="q-pill q-pill-number">QUESTION 1 / 30</span>
+            <span id="question-topic-pill" class="q-pill q-pill-topic">OS Overview</span>
+            <span id="question-difficulty-pill" class="q-pill q-pill-diff">EASY</span>
+          </div>
+          <div id="turn-banner" class="turn-banner turn-team1">
+            <span id="turn-banner-dot" class="turn-dot"></span>
+            <span id="turn-banner-text">TEAM 1 &mdash; PRIMARY (+50 / -25)</span>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text">Loading question...</h2>
+
+        <div id="options-grid" class="options-grid" role="group" aria-label="Answer choices">
+          <button class="option-btn" type="button" data-index="0">
+            <span class="option-letter">A</span>
+            <span class="option-text">Option A</span>
+            <span class="option-marker" aria-hidden="true"></span>
+          </button>
+          <button class="option-btn" type="button" data-index="1">
+            <span class="option-letter">B</span>
+            <span class="option-text">Option B</span>
+            <span class="option-marker" aria-hidden="true"></span>
+          </button>
+          <button class="option-btn" type="button" data-index="2">
+            <span class="option-letter">C</span>
+            <span class="option-text">Option C</span>
+            <span class="option-marker" aria-hidden="true"></span>
+          </button>
+          <button class="option-btn" type="button" data-index="3">
+            <span class="option-letter">D</span>
+            <span class="option-text">Option D</span>
+            <span class="option-marker" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Explanation / Outcome Banner (revealed only after turn ends) -->
+        <div id="explanation-box" class="explanation-box hidden" aria-live="polite">
+          <div class="explanation-header">
+            <span id="explanation-tag" class="explanation-tag">CORRECT ANSWER</span>
+            <span id="explanation-points" class="explanation-points">+50 PTS</span>
+          </div>
+          <p id="explanation-text" class="explanation-text"></p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Action Controls Bar -->
+    <footer class="quiz-controls">
+      <div class="controls-left">
+        <div class="progress-summary">
+          <span>Overall Progress</span>
+          <div class="mini-progress-track">
+            <div id="overall-progress-fill" class="mini-progress-fill"></div>
+          </div>
+          <span id="overall-progress-text">1 / 30</span>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="btn-skip" class="btn btn-warning" type="button">
+          SKIP / PASS
+        </button>
+        <button id="btn-reveal" class="btn btn-secondary" type="button" aria-disabled="true">
+          REVEAL ANSWER
+        </button>
+        <button id="btn-next" class="btn btn-primary" type="button" disabled>
+          NEXT QUESTION &rarr;
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== SCREEN 3: FINAL RESULTS ==================== -->
+  <section id="screen-results" class="screen screen-results" aria-label="Final Quiz Results">
+    <div class="results-inner">
+      <div id="winner-crown" class="winner-crown" aria-hidden="true">&#127942;</div>
+      <div class="results-eyebrow">FINAL STANDINGS &bull; UNIT I &ndash; OPERATING SYSTEMS</div>
+      <h1 id="winner-headline" class="winner-headline">TEAM 1 WINS!</h1>
+      <p id="winner-subtext" class="winner-subtext">Congratulations on completing the Operating Systems Quiz Battle!</p>
+
+      <div class="results-teams-grid">
+        <div id="result-card-t1" class="result-team-card team1-theme">
+          <div class="result-card-top">
+            <span class="result-team-label">TEAM 1</span>
+            <span id="result-t1-crown" class="result-winner-pill hidden">WINNER</span>
+          </div>
+          <div id="result-t1-score" class="result-team-score">0</div>
+          <div class="result-team-unit">POINTS</div>
+          <div class="result-team-breakdown">
+            <div class="breakdown-item"><span>Correct Answers</span><strong id="result-t1-correct">0</strong></div>
+            <div class="breakdown-item"><span>Attempted</span><strong id="result-t1-attempted">0</strong></div>
+            <div class="breakdown-item"><span>Successful Steals</span><strong id="result-t1-steals">0</strong></div>
+            <div class="breakdown-item"><span>Questions Passed</span><strong id="result-t1-passed">0</strong></div>
+          </div>
+        </div>
+
+        <div id="result-card-t2" class="result-team-card team2-theme">
+          <div class="result-card-top">
+            <span class="result-team-label">TEAM 2</span>
+            <span id="result-t2-crown" class="result-winner-pill hidden">WINNER</span>
+          </div>
+          <div id="result-t2-score" class="result-team-score">0</div>
+          <div class="result-team-unit">POINTS</div>
+          <div class="result-team-breakdown">
+            <div class="breakdown-item"><span>Correct Answers</span><strong id="result-t2-correct">0</strong></div>
+            <div class="breakdown-item"><span>Attempted</span><strong id="result-t2-attempted">0</strong></div>
+            <div class="breakdown-item"><span>Successful Steals</span><strong id="result-t2-steals">0</strong></div>
+            <div class="breakdown-item"><span>Questions Passed</span><strong id="result-t2-passed">0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-summary-bar">
+        <div class="summary-stat">
+          <span class="summary-stat-value" id="stat-total-passed">0</span>
+          <span class="summary-stat-label">Questions Passed</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-stat-value" id="stat-total-steals">0</span>
+          <span class="summary-stat-label">Successful Steals</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-stat-value" id="stat-total-unanswered">0</span>
+          <span class="summary-stat-label">Unanswered by Both</span>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-stat-value" id="stat-total-played">0</span>
+          <span class="summary-stat-label">Questions Played</span>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-play-again" class="btn btn-primary btn-lg" type="button">
+          &#8635; PLAY AGAIN / RESET
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightweight Confirmation Modal (replaces native browser confirm()) -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Confirm Action</h3>
+      <p id="modal-message" class="modal-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="modal-confirm" class="btn btn-primary" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Question Bank -->
+  <script src="questions.js"></script>
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
