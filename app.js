@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const TIMER_DURATION = 30; // seconds per turn
+  const TIMER_DURATION = 45; // seconds per turn
   const TIMER_RING_CIRCUMFERENCE = 2 * Math.PI * 34; // r = 34
   const PRIMARY_CORRECT_PTS = 50;
   const PRIMARY_WRONG_PTS = -25;
@@ -43,7 +43,7 @@
       timerEndMs: 0,
       timerInterval: null,
       transitionLockedUntil: 0,
-      round2Announced: false,
+      halfwayAnnounced: false,
       soundEnabled: true
     };
   }
@@ -447,15 +447,15 @@
       document.activeElement.blur();
     }
 
-    // Announce switch from Team 1's set to Team 2's set
-    if (index === 15 && !state.round2Announced) {
-      state.round2Announced = true;
-      showToast("ROUND 2: TEAM 2'S PRIMARY QUESTIONS!", "pass", 1800);
+    // Announce halfway point cleanly (turns alternate every question)
+    if (index === 15 && !state.halfwayAnnounced) {
+      state.halfwayAnnounced = true;
+      showToast("HALFWAY POINT — 15 QUESTIONS LEFT!", "pass", 1700);
     }
 
-    // Round label
-    const setNum = q.primaryTeam === 1 ? index + 1 : index - 14;
-    dom.hudRoundLabel.textContent = `TEAM ${q.primaryTeam} SET • Q${setNum} OF 15`;
+    // Round label (each team gets 15 alternating primary turns)
+    const setNum = Math.floor(index / 2) + 1;
+    dom.hudRoundLabel.textContent = `TEAM ${q.primaryTeam} • TURN ${setNum} OF 15`;
 
     // Pills
     dom.questionNumberPill.textContent = `QUESTION ${index + 1} / ${QUESTIONS.length}`;

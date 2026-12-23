@@ -1,15 +1,15 @@
 /* ============================================================
    OPERATING SYSTEMS QUIZ BATTLE - QUESTION BANK
    UNIT I – Operating Systems
-   Exactly 30 unique MCQs:
-     - Questions 1–15  (indices 0–14): Team 1's Primary Set
-     - Questions 16–30 (indices 15–29): Team 2's Primary Set
+   Exactly 30 unique MCQs (alternating turns):
+     - Odd questions  (Q1, Q3, Q5…Q29): Team 1's Primary Turn (15 questions)
+     - Even questions (Q2, Q4, Q6…Q30): Team 2's Primary Turn (15 questions)
    Difficulty balance per team: 5 Easy, 6 Medium, 4 Hard
-   Answer indices (0=A, 1=B, 2=C, 3=D) evenly distributed.
+   Answer indices (0=A, 1=B, 2=C, 3=D) evenly distributed per team.
    ============================================================ */
 
 const QUESTION_BANK = [
-  // ==================== TEAM 1 PRIMARY SET (Q1–Q15) ====================
+  // ==================== ROUND 1 (Q1–Q15, ALTERNATING T1 / T2) ====================
   {
     id: 1,
     primaryTeam: 1,
@@ -17,17 +17,17 @@ const QUESTION_BANK = [
     difficulty: "Easy",
     question: "Which two core roles best describe an operating system from a system viewpoint?",
     options: [
-      "Resource allocator and control program",
-      "Compiler and debugger",
       "Web server and database manager",
+      "Compiler and debugger",
+      "Resource allocator and control program",
       "BIOS firmware and instruction decoder"
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: "An OS acts as a resource allocator (managing CPU, memory, and I/O fairly and efficiently) and a control program (supervising execution to prevent errors and improper use)."
   },
   {
     id: 2,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "OS Functions",
     difficulty: "Easy",
     question: "What is the single program running at all times on a computer while the system is powered on?",
@@ -57,17 +57,17 @@ const QUESTION_BANK = [
   },
   {
     id: 4,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "User & OS Interface",
     difficulty: "Easy",
     question: "In a Command-Line Interface (CLI), what program directly fetches, parses, and executes commands typed by the user?",
     options: [
-      "Device driver",
-      "Task scheduler",
       "Shell (command interpreter)",
+      "Task scheduler",
+      "Device driver",
       "Interrupt handler"
     ],
-    correctIndex: 2,
+    correctIndex: 0,
     explanation: "A shell (such as Bash, sh, or PowerShell) acts as the command interpreter, reading user commands and invoking the corresponding utilities or system calls."
   },
   {
@@ -79,15 +79,15 @@ const QUESTION_BANK = [
     options: [
       "MIT License",
       "Apache 2.0 License",
-      "BSD 2-Clause License",
-      "GNU General Public License (GPL)"
+      "GNU General Public License (GPL)",
+      "BSD 2-Clause License"
     ],
-    correctIndex: 3,
+    correctIndex: 2,
     explanation: "The Linux kernel is licensed under GPLv2 (a GNU General Public License), which guarantees users freedom to run, modify, and redistribute code while keeping derivatives open source."
   },
   {
     id: 6,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "OS Operations",
     difficulty: "Medium",
     question: "In dual-mode operation, what happens if a program running in user mode (mode bit = 1) attempts to execute a privileged instruction?",
@@ -117,17 +117,17 @@ const QUESTION_BANK = [
   },
   {
     id: 8,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "OS Services",
     difficulty: "Medium",
     question: "A process crashes due to a memory parity fault, and the OS logs the condition and terminates only the affected process to keep the system consistent. Which OS service is this?",
     options: [
       "Accounting",
       "Resource allocation",
-      "Error detection",
-      "Communications"
+      "Communications",
+      "Error detection"
     ],
-    correctIndex: 2,
+    correctIndex: 3,
     explanation: "The error detection service constantly monitors hardware (CPU, memory, I/O) and software for faults and takes appropriate action to preserve correct, consistent computing."
   },
   {
@@ -147,7 +147,7 @@ const QUESTION_BANK = [
   },
   {
     id: 10,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "Types of System Calls",
     difficulty: "Medium",
     question: "Which category of system calls includes operations such as fork(), exec(), wait(), and exit() on UNIX-like systems?",
@@ -177,7 +177,7 @@ const QUESTION_BANK = [
   },
   {
     id: 12,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "OS Design & Implementation",
     difficulty: "Hard",
     question: "In OS design, why is separating policy from mechanism considered a critical engineering principle?",
@@ -199,25 +199,25 @@ const QUESTION_BANK = [
     options: [
       "Lower security because all services run with kernel privileges",
       "Complete loss of memory protection between applications",
-      "Inability to port the kernel to new hardware architectures",
-      "Higher overhead from frequent interprocess communication (IPC) between user-space services"
+      "Higher overhead from frequent interprocess communication (IPC) between user-space services",
+      "Inability to port the kernel to new hardware architectures"
     ],
-    correctIndex: 3,
+    correctIndex: 2,
     explanation: "Microkernels improve reliability and security by moving nonessential services into user space, but switching between user mode and passing messages via IPC introduces extra performance overhead."
   },
   {
     id: 14,
-    primaryTeam: 1,
+    primaryTeam: 2,
     topic: "Building & Booting an OS",
     difficulty: "Hard",
     question: "What is the primary job of the bootstrap loader executed from firmware when a computer is first powered on?",
     options: [
-      "Schedule all running user applications in round-robin order",
-      "Compile the C source code of the operating system kernel",
       "Initialize basic hardware and locate/load the OS kernel (or bootloader) into memory",
+      "Compile the C source code of the operating system kernel",
+      "Schedule all running user applications in round-robin order",
       "Defragment secondary storage drives before starting the CPU"
     ],
-    correctIndex: 2,
+    correctIndex: 0,
     explanation: "The bootstrap loader is a small piece of firmware code that performs startup checks, finds the kernel or second-stage bootloader on disk, loads it into RAM, and transfers execution to it."
   },
   {
@@ -227,16 +227,16 @@ const QUESTION_BANK = [
     difficulty: "Hard",
     question: "How does a core dump differ from a crash dump during operating system debugging?",
     options: [
-      "A core dump captures a failed user process's memory, whereas a crash dump captures kernel state on OS failure",
-      "A core dump is written only by the BIOS, whereas a crash dump is written by a web browser",
       "A core dump records network packets, whereas a crash dump records CPU temperature",
+      "A core dump is written only by the BIOS, whereas a crash dump is written by a web browser",
+      "A core dump captures a failed user process's memory, whereas a crash dump captures kernel state on OS failure",
       "They are identical terms for deleting temporary swap files"
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: "When an application fails, the OS can generate a core dump of that process's memory; when the OS kernel itself fails (panic/BSOD), it records a crash dump of kernel memory for diagnosis."
   },
 
-  // ==================== TEAM 2 PRIMARY SET (Q16–Q30) ====================
+  // ==================== ROUND 2 (Q16–Q30, ALTERNATING T2 / T1) ====================
   {
     id: 16,
     primaryTeam: 2,
@@ -254,7 +254,7 @@ const QUESTION_BANK = [
   },
   {
     id: 17,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "OS Operations",
     difficulty: "Easy",
     question: "What hardware mechanism lets an I/O controller notify the CPU that a data transfer or operation is complete?",
@@ -284,7 +284,7 @@ const QUESTION_BANK = [
   },
   {
     id: 19,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "Free & Open-Source OS",
     difficulty: "Easy",
     question: "Which open-source UNIX-like OS family originated at UC Berkeley and uses a permissive license allowing proprietary derivatives (such as parts of macOS)?",
@@ -306,15 +306,15 @@ const QUESTION_BANK = [
     options: [
       "Infrastructure as a Service (IaaS)",
       "Platform as a Service (PaaS)",
-      "Software as a Service (SaaS)",
-      "Firmware as a Service (FaaS)"
+      "Firmware as a Service (FaaS)",
+      "Software as a Service (SaaS)"
     ],
-    correctIndex: 2,
+    correctIndex: 3,
     explanation: "Software as a Service (SaaS) delivers ready-to-use applications directly over the internet; the cloud provider manages the underlying infrastructure, OS, and application stack."
   },
   {
     id: 21,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "OS Operations",
     difficulty: "Medium",
     question: "How is a trap (exception) different from a standard hardware interrupt?",
@@ -344,7 +344,7 @@ const QUESTION_BANK = [
   },
   {
     id: 23,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "System Calls",
     difficulty: "Medium",
     question: "Which of the following is NOT one of the three general methods used to pass parameters from a user program to the OS during a system call?",
@@ -374,7 +374,7 @@ const QUESTION_BANK = [
   },
   {
     id: 25,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "Types of System Calls",
     difficulty: "Medium",
     question: "In communications system calls, what distinguishes the shared-memory model from the message-passing model?",
@@ -404,7 +404,7 @@ const QUESTION_BANK = [
   },
   {
     id: 27,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "OS Operations",
     difficulty: "Hard",
     question: "How does Direct Memory Access (DMA) improve high-speed I/O performance compared to byte-by-byte interrupt-driven I/O?",
@@ -434,7 +434,7 @@ const QUESTION_BANK = [
   },
   {
     id: 29,
-    primaryTeam: 2,
+    primaryTeam: 1,
     topic: "Building & Booting an OS",
     difficulty: "Hard",
     question: "Which advantage makes modern UEFI firmware preferable to legacy BIOS during the OS boot process?",

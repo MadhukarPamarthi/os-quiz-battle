@@ -10,12 +10,12 @@ https://madhukarpamarthi.github.io/os-quiz-battle/
 
 ## Features
 
-- **Two Teams:** Team 1 (Blue, Questions 1–15) vs Team 2 (Purple, Questions 16–30).
+- **Two Teams (Alternating Turns):** Odd questions (Q1, Q3, Q5…Q29) go to **Team 1** (Blue) and even questions (Q2, Q4, Q6…Q30) go to **Team 2** (Purple) — 15 primary turns each.
 - **30 Unique Unit I MCQs:** Stored separately in `questions.js` covering Operating Systems Overview and System Structures (Easy, Medium, and Hard mix with balanced A/B/C/D answers and explanations).
-- **30-Second Timer:** Circular ring and top progress bar with amber (≤10s) and pulsing red (≤5s) warnings, plus automatic pass/timeout handling.
+- **45-Second Timer:** Circular ring and top progress bar with amber (≤10s) and pulsing red (≤5s) warnings, plus automatic pass/timeout handling.
 - **Exact Scoring Rules:**
   - Primary turn: `+50` correct / `-25` wrong
-  - Skip / Pass or Time's Up: passes the **same question** to the opposing team with a fresh 30s timer
+  - Skip / Pass or Time's Up: passes the **same question** to the opposing team with a fresh 45s timer, then moves on to the next alternating team's question
   - Steal turn: `+100` correct / `0` wrong or missed
   - Duplicate-score and accidental double-click protection
 - **Host Controls & Keyboard Shortcuts:** `A`–`D` or `1`–`4` to answer, `S`/`P` to skip/pass, `Enter`/`N` for next question, optional sound effects toggle, and in-app Reset/Finish confirmation modals.
