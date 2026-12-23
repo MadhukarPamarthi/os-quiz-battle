@@ -14,9 +14,9 @@ https://madhukarpamarthi.github.io/os-quiz-battle/
 - **30 Unique Unit I MCQs:** Stored separately in `questions.js` covering Operating Systems Overview and System Structures (Easy, Medium, and Hard mix with balanced A/B/C/D answers and explanations).
 - **45-Second Timer:** Circular ring and top progress bar with amber (≤10s) and pulsing red (≤5s) warnings, plus automatic pass/timeout handling.
 - **Exact Scoring Rules:**
-  - Primary turn: `+50` correct / `-25` wrong
+  - Primary turn: `+50` correct / `-10` wrong
   - Skip / Pass or Time's Up: passes the **same question** to the opposing team with a fresh 45s timer, then moves on to the next alternating team's question
-  - Steal turn: `+100` correct / `0` wrong or missed
+  - Steal turn: `+100` correct / `-10` wrong (`0` if skipped/timed out)
   - Duplicate-score and accidental double-click protection
 - **Host Controls & Keyboard Shortcuts:** `A`–`D` or `1`–`4` to answer, `S`/`P` to skip/pass, `Enter`/`N` for next question, optional sound effects toggle, and in-app Reset/Finish confirmation modals.
 - **Final Results Screen:** Winner banner, team breakdown (correct, attempted, steals, passed, unanswered), celebration confetti, and Play Again / Reset button.

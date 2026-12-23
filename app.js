@@ -9,9 +9,9 @@
   const TIMER_DURATION = 45; // seconds per turn
   const TIMER_RING_CIRCUMFERENCE = 2 * Math.PI * 34; // r = 34
   const PRIMARY_CORRECT_PTS = 50;
-  const PRIMARY_WRONG_PTS = -25;
+  const PRIMARY_WRONG_PTS = -10;
   const STEAL_CORRECT_PTS = 100;
-  const STEAL_WRONG_PTS = 0;
+  const STEAL_WRONG_PTS = -10;
   const LETTERS = ["A", "B", "C", "D"];
 
   // Verify question bank loaded
@@ -400,12 +400,12 @@
     if (state.phase === "steal") {
       dom.questionCard.classList.add("active-steal");
       dom.turnBanner.classList.add("turn-steal");
-      dom.turnBannerText.textContent = `STEAL CHANCE — TEAM ${state.activeTeam} (+100 / 0)`;
+      dom.turnBannerText.textContent = `STEAL CHANCE — TEAM ${state.activeTeam} (+100 / -10)`;
     } else {
       const cls = state.activeTeam === 1 ? "team1" : "team2";
       dom.questionCard.classList.add(`active-${cls}`);
       dom.turnBanner.classList.add(`turn-${cls}`);
-      dom.turnBannerText.textContent = `TEAM ${state.activeTeam} — PRIMARY (+50 / -25)`;
+      dom.turnBannerText.textContent = `TEAM ${state.activeTeam} — PRIMARY (+50 / -10)`;
     }
   }
 
@@ -642,15 +642,15 @@
       } else {
         state.teams[team].score += STEAL_WRONG_PTS;
         playSound("wrong");
-        showToast(`WRONG ANSWER – 0 POINTS`, "danger", 1300);
+        showToast(`${STEAL_WRONG_PTS} POINTS – TEAM ${team}!`, "danger", 1400);
         showToast("BOTH TEAMS MISSED IT!", "warning", 1400);
         revealCorrectAnswer({
           selectedWrongIndex: selectedIndex,
-          outcomeTag: `STEAL MISSED — BOTH TEAMS MISSED IT`,
-          pointsLabel: `0 PTS`,
-          outcomeStyle: "missed"
+          outcomeTag: `STEAL MISSED — TEAM ${team}`,
+          pointsLabel: `${STEAL_WRONG_PTS} PTS`,
+          outcomeStyle: "wrong"
         });
-        updateScoreboard();
+        updateScoreboard(team);
       }
     }
   }
